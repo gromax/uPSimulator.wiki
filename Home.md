@@ -1,4 +1,16 @@
 # Le code structuré
+## Lignes de code possibles
+* nomVariable = expression logique
+* nomVariable = expression arithmétique
+* if expression logique:
+* else: à conditon qu'il y ait un if auquel le rattacher
+* while expression logique
+* nom_variable = input()
+* print(nom_variable)
+
+## Expression logique
+
+
 
 ## Expression artihmétique / logique
 * Une variable non nulle est considérée comme True
