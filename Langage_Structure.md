@@ -1,12 +1,10 @@
-<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=default"></script>
-
 # Langage Structuré
 
 ## Indentations
 
 Le code est indenté comme en python afin de détecter les blocs.
 
-- Il ne devrait y avoir une augmentation de l'indentation qu'après un `:` lié à une structure [[if]] ou [[while]]
+- Il ne devrait y avoir une augmentation de l'indentation qu'après un `:` lié à une structure [if](#branchement-conditionnel) ou [while](#boucle)
 - Il ne devrait y avoir une diminution de l'indentation que pour revenir à un niveau antérieur en dessous duquel on n'était pas descendu entre temps.
 
 ```python
@@ -28,35 +26,77 @@ Les commentaires sont repérés par le caractère `#`
 
 ## Expressions admissibles
 
-Une expression $e$ peut être:
-* une variable \(x\): `e = x`
-* un entier \(n\): `e = n`
+Une expression `e` peut être:
+* une variable: `x`
+* un entier: `n`
 * une opération arithmétique
 
-   * Somme: \(e_1+e_2\): `e = e1 + e2`
-   * Différence: \(e_1-e_2\): `e = e1 - e2`
-   * Produit: \(e_1*e_2\): `e = e1 * e2`
-   * Division entière: \(e_1/e_2\): `e = e1 / e2`
-   * Reste de la division entière: \(e_1%e_2\): `e = e1 % e2`
-   * Opposé: \(-e_1\): `e = -e1`
+   * Somme: `e1 + e2`
+   * Différence: `e1 - e2`
+   * Produit: `e1 * e2`
+   * Division entière: `e1 / e2`
+   * Reste de la division entière: `e1 % e2`
+   * Opposé: `-e1`
 * une opération logique
 
-   * Comparaison de deux expressions `==,`
-Expressions arithmétiques admissibles:
-* 
+   * opération de comparaison de deux expressions:
+      
+      * égalité, inégalité et comparaisons `e1 == e2`, `e1 != e2`, `e1 < e2`, `e1 > e2`, `e1 <= e2`, `e1 >= e2`
+      * Et logique `e1 and e2` ou `e1 & e2`
+      * Ou logique `e1 or e2`, `e1 | e2`
+   * opération portant sur une seule expressions:
+      * inverse bit à bit `~ e1`
+      * négation logique `not e1` 
 
 ## Liste de commandes disponibles
 
 ### Affectation:
 
-De la forme `x=e` avec `e` une [expression logique ou arithmetique](#expressions-admissibles)
+De la forme 
 
-* [[Affectation]] : [[Variable|nomVariable]] = [[Expression_Logique_Arithmetique|Expression logique]] ou [[Expression_Logique_Arithmetique|Expression arithmétique]]
-* [[if]] expression logique:
-* [[if|else]]: à conditon qu'il y ait un if auquel le rattacher
-* [[while]] expression logique:
-* nom_variable = [[Entrée-Sortie|input]]\()
-* [[Entrée-Sortie|print]]\(nom_variable)
+```python
+x=e
+```
+avec `e` une [expression logique ou arithmetique](#expressions-admissibles)
 
-[[Link-name1|#Header1]]
-[Link-name2](#Lignesdecodepossibles)
+### Branchement conditionnel
+
+De la forme:
+
+```python
+if e :
+   c1
+elif e2: 
+   c2
+else:
+   c3
+```
+avec `e1` et `e2` des expressions et `c1`, `c2` `c3` des commandes.
+
+Les branchement `else` et `elif` sont optionnels.
+
+### Boucle
+
+De la forme:
+
+```python
+while e :
+   c1
+```
+avec `e` une expression et `c1` une commande.
+
+### Lecture clavier
+
+De la forme 
+```python
+input()
+```
+Lit une entrée clavier
+
+### Sortie écran
+
+De la forme 
+```python
+print(v)
+```
+avec `v` une chaine de caractère
