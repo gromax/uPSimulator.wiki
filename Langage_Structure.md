@@ -1,5 +1,6 @@
 # Langage Structuré
-## indentations
+
+## Indentations
 
 Le code est indenté comme en python afin de détecter les blocs.
 
@@ -19,8 +20,34 @@ aaaaaaaaaa:
    aaaaaaaaaa # pas valable. Ce niveau a été atteint avant mais pas dans le même bloc
 aaaaaaaaaa
 ```
+## Commentaires
 
-## Lignes de code possibles
+Les commentaires sont repérés par le caractère `#`
+
+## Expressions admissibles
+
+Une expression \(e\) peut être:
+* une variable \(x\): `e = x`
+* un entier \(n\): `e = n`
+* une opération arithmétique
+
+   * Somme: \(e_1+e_2\): `e = e1 + e2`
+   * Différence: \(e_1-e_2\): `e = e1 - e2`
+   * Produit: \(e_1*e_2\): `e = e1 * e2`
+   * Division entière: \(e_1/e_2\): `e = e1 / e2`
+   * Reste de la division entière: \(e_1%e_2\): `e = e1 % e2`
+   * Opposé: \(-e_1\): `e = -e1`
+* une opération logique
+
+   * Comparaison de deux expressions `==,`
+Expressions arithmétiques admissibles:
+* 
+
+## Liste de commandes disponibles
+
+### Affectation:
+
+De la forme `x=e` avec `e` une [expression logique ou arithmetique](#expressions-admissibles)
 
 * [[Affectation]] : [[Variable|nomVariable]] = [[Expression_Logique_Arithmetique|Expression logique]] ou [[Expression_Logique_Arithmetique|Expression arithmétique]]
 * [[if]] expression logique:
@@ -28,3 +55,6 @@ aaaaaaaaaa
 * [[while]] expression logique:
 * nom_variable = [[Entrée-Sortie|input]]\()
 * [[Entrée-Sortie|print]]\(nom_variable)
+
+[[Link-name1|#Header1]]
+[Link-name2](#Lignesdecodepossibles)
