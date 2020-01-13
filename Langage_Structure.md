@@ -26,7 +26,7 @@ Les commentaires sont repérés par le caractère `#`
 
 ## Expressions admissibles
 
-Une expression \(e\) peut être:
+Une expression $e$ peut être:
 * une variable \(x\): `e = x`
 * un entier \(n\): `e = n`
 * une opération arithmétique
