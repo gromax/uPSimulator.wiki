@@ -2,7 +2,7 @@
 
 Les objets de classe `Token` correspondent à l'ensemble des éléments constituant une expression arithmétique ou logique. Les classes héritées des `Token` sont:
 
-* [`TokenBinaryOperator`](#classe-`TokenBinaryOperator`)
+* [`TokenBinaryOperator`](#classe-tokenbinaryoperator`)
 * [`TokenUnaryOperator`](#classe-`TokenUnaryOperator`)
 * [`TokenVariable`](#classe-`TokenVariable`)
 * [`TokenNumber`](#classe-`TokenNumber`)
