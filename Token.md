@@ -16,7 +16,7 @@ Chaque `Token` est associé à une expression de type [`Expression`](Expression)
 
 ### Test syntaxe
 
-`test(expr)` Cette méthode de classe teste si une chaine de caractère correspond à une expression régulière liée au type d'élément:
+`test(expr)` Cette méthode de classe teste si une chaine de caractères correspond à une expression régulière liée au type d'élément:
 
 * [`TokenBinaryOperator`](#classe-`TokenBinaryOperator`): =|==|>=|!=|[\^<>+\-*\/%&|]|and|or
 * [`TokenUnaryOperator`](#classe-`TokenUnaryOperator`): ~|not
@@ -36,13 +36,13 @@ Les objets de classe `TokenBinaryOperator` correspondent à l'ensemble des opér
 
 ## Attribut
 
-`__operator` correspond à la chaine de caractère représantant l'opérateur: `=|==|>=|!=|[\^<>+\-*\/%&|]|and|or±|`
+`__operator` correspond à la chaine de caractères représantant l'opérateur: `=|==|>=|!=|[\^<>+\-*\/%&|]|and|or±|`
 
 
 ## Méthode
 
 ### Accesseur
-`getOperator()` renvoie la la chaine de caractère représantant l'opérateur
+`getOperator()` renvoie la la chaine de caractères représantant l'opérateur
 
 ### Priorité
 `getPriority` associe une priorité à l'opérateur suivant les règles usuelles
@@ -69,13 +69,13 @@ Les objets de classe `TokenUnaryOperator` correspondent à l'ensemble des opéra
 
 ## Attribut
 
-`__operator` correspond à la chaine de caractère représantant l'opérateur: `~|not`
+`__operator` correspond à la chaine de caractères représantant l'opérateur: `~|not`
 
 
 ## Méthode
 
 ### Accesseur
-`getOperator()` renvoie la la chaine de caractère représantant l'opérateur
+`getOperator()` renvoie la la chaine de caractères représantant l'opérateur
 
 ### Priorité
 `getPriority` associe une priorité à l'opérateur suivant les règles usuelles

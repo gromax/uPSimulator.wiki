@@ -63,4 +63,4 @@ Cette notation permet d'éliminer les parenthèses et de construire aisément l'
 
 `__buildTree(polishTokensList)` Prend comme argument une liste de `Token` et pour chaque élément de la liste, construit le nœud correspondant. 
 
-Renvoie le nœeud racue de l'expression
+Renvoie le nœud racine de l'expression.
