@@ -1,6 +1,6 @@
 # Classe `ExpressionParser`
 
-Les objets de la classe `ExpressionParser` permettent l'interprétation d'une chaine de caractère afin de renvoyer un objet de type [`Expression`].(expression), c'est à dire un arbre dont chaque [nœud](Node) représente un opérateur binaire, un opérateur unaire, une variable ou un littéral.
+Les objets de la classe `ExpressionParser` permettent l'interprétation d'une chaine de caractère afin de renvoyer un objet de type [`Expression`](expression), c'est à dire un arbre dont chaque [nœud](Node) représente un opérateur binaire, un opérateur unaire, une variable ou un littéral.
 
 ## Méthodes
 
@@ -36,7 +36,7 @@ Renvoir `True` si les nombres de parenthèses ouvrantes et fermantes sont les m�
 
 Recherche l'ensemble des expressions régulières admissibles et pour chacune d'entre elles construit le [`Token`](Token) correspondant.
 
-[Consolide](#consolidation-+--) l'interprétation de certains signes `+` ou `-`.
+[Consolide](#consolidation--) l'interprétation de certains signes `+` ou `-`.
 
 Renvoie une liste de [Tokens](Token).
 
