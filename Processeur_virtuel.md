@@ -1,8 +1,5 @@
-# Processeur virtuel
+# Configuration prédéfinies
 
-Les objets de classe `ProcessorEngine` contiennent les attributs d'un processeur virtuel et servent d'interface pour la compilation.
-
-## Configurations prédéfinis
 La constante `ENGINE_COLLECTION` contient les configurations prédéfinies.
 Une configuration prédéfinie est un dictionnaire contenant les clés / valeurs suivantes :
 * `register_bits` : entier, nombre de bits pour numéroter un registre.
@@ -36,5 +33,26 @@ Une configuration prédéfinie est un dictionnaire contenant les clés / valeurs
   * `"^"` : optionnel. Ou exclusif bitwise.
 * Les commandes UAL et move peuvent exister en version littéral. Dans ce cas la clé est suffixé par `"_l"`. Par exemple `"+_l"` est l'addition dont le dernier opérande est donné sous forme d'un littéral écrit explicitement dans le code.
 
+# Classe Register
+
+_Simple exploration inutilisée pour l'instant._ Le but de cette classe est de de contrôler les opérandes de types registres dans les opérations et de faciliter leur manipulation (affichage par exemple)
 
 ## Méthodes
+### Constructeur
+`__init__(self, index, isUalOnlyOutput)` :
+- `index` : entier, adresse du registre
+- `isUalOnlyOutput` : `True` s'il s'agit de l'unique sortie possible de l'UAL.
+
+### Conversion en string
+`__str__` : Produit la chaine `"r"+str(index)`
+
+# Classe ProcessorEngine
+
+Sert d'interface entre la compilation et la configuration du processeur.
+
+## Méthodes
+### Constructeur `__init__`
+
+
+
+
