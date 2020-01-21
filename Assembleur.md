@@ -2,8 +2,10 @@
 
 ## Classe `AsmLine`
 Classe parente
-### `_label` : chaîne de caractère, initialisée à `""`
-### `_lineNumber` : numéro de la ligne d'origine dans le programme. Initialisée à `-1`
+### Attribut `_label`
+chaîne de caractère, initialisée à `""`
+### `Attribut _lineNumber`
+numéro de la ligne d'origine dans le programme. Initialisée à `-1`
 ### `getBinary(self, wordSize, regSize)`
 * `regSize` : entier, nombre de bits pour les registres
 * `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
@@ -95,7 +97,6 @@ Conteneur pour une ligne de type Load : chargement d'une mémoire dans un regist
 ## Classe `AsmInputLine(AsmLine)`
 Conteneur pour une ligne de type Input
 ### `__init__(self, parent, lineNumber, label, opcode, asmCommand, destination)`
-        '''
 * `parent` : objet `AssembleurContainer` parent
 * `label` : chaîne de caractère
 * `opcode` : chaine de caractère représentant l'opcode
