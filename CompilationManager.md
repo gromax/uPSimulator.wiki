@@ -52,5 +52,5 @@ Pour l'ensemble des méthodes ci-après, `linearList` correspond à une liste li
 
 #### Expression
 
-`__pushExpressionAsm(lineNumber, expression)`: Lorsque le nœud de structure demande l'évaluation d'une expression, renvoie le registre cible du calcul de l'expression.
+`__pushExpressionAsm(lineNumber, expression)`: Lorsque le nœud de structure demande l'évaluation d'une expression, renvoie le registre cible du calcul de l'expression. (voir méthodes associées à [`CompileExpressionManager`](CompileExpressionManager))
 
