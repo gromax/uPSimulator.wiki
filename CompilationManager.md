@@ -1,0 +1,5 @@
+# Classe `CompilationManager`
+
+## Attributs
+
+## Méthodes
