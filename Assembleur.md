@@ -2,13 +2,13 @@
 
 ## Mise en œuvre
 
-La production du code assembleur et du code binaire afférent est assuré par un objet de classe [`AssembleurContainer`](AssembleurContainer) à partir d'une liste représentant le code souhaité sous une forme linéaire. (voir [`CompilationManager`](CompilationManager)).
+La production du code assembleur et du code binaire afférent est assuré par un objet de classe [`AssembleurContainer`](AssembleurContainer) à partir d'une liste représentant le code souhaité sous une forme linéaire (voir [`CompilationManager`](CompilationManager)).
 
 ## Instructions par défaut
 
 Le jeu d'instruction Assembleur est défini dans le modèle de processeur retenu (voir [`ProcessorEngine`](ProcessorEngine)). On présente ici succinctement le jeu d'instruction par défaut et le code binaire associé.
 
-![Assembleur_Tree](media/assembleur_tree.svg)
+[![Assembleur_Tree](media/assembleur_tree.svg)](media/assembleur_tree.svg?sanitize=true)
 
 La case mémoire (et donc la taille du mot binaire correspondant) par défaut est de 16 bits. Le choix des codes binaires associé (OPCODE) a été dicté par la nécessité, pour les instructions manipulant des littéraux, d'avoir un OPCODE le plus petit possible. Le cas le plus défavorable correspond aux opérateurs binaires. Pour les instructions par défaut, le plus grand littéral pouvant être manipuler dans une opération binaire de type `OPCODE REGOUT REGIN LITT` est donc `1023` (`mot - opcode - regOUT - regIN = 10 bits`)
 
