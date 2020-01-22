@@ -124,9 +124,10 @@ Retourne `True`si pour la configuration choisie, les grands littéraux sont plac
 Si l'attribut correspondant n'existe pas dans la configuration, renvoie `False` par défaut.
 
 * `getLitteralMaxSizeIn(self, commandDesc)`
-
-`commandDesc` : chaîne de caractère décrivant un type de commande
-Pour une commande pouvant accueillir un littéral, calcule le nombre de bits disponibles pour le littéral et détermine la taille de l'entier positif maximum pouvant y prendre place. La valeur avec tous les bits à 1 est réservée pour indiquer que le littéral est placé à la ligne suivante. La valeur maximum est donc `2**nbits - 2`.
+  * `commandDesc` : chaîne de caractère décrivant un type de commande
+  * Pour une commande pouvant accueillir un littéral, calcule le nombre de bits disponibles pour le littéral et détermine la taille de l'entier positif maximum pouvant y prendre place.
+  * Dans le cas où on choisit de déplacer un grand littéral à la ligne suivante, le code avec tous les bits à 1 est réservée pour indiquer que le littéral est placé à la ligne suivante. La valeur maximum est donc `2**nbits - 2`.
+  * Si on ne déplace pas les grands littéraux en ligne suivante, on peut exploiter le code maximum : `2**nbits - 1`.
 
 * `getComparaisonSymbolsAvailables(self)`
 
