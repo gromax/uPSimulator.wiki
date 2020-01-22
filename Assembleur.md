@@ -22,35 +22,45 @@ _Seule l'exception AsmLitteralLine demeurre, or cette option devrait disparaîtr
 
 * `stringifyOperand(self, operand)`
   * `operand`: entier (pour un registre) ou Litteral ou Variable ou string
-_Fluidifie l'affichage (notamment ajoute le 'r' devant le numéro de registre_
+
+_Fluidifie l'affichage, notamment ajoute le 'r' devant le numéro de registre_
 
 * `getBinary(self, wordSize, regSize)`
   * `regSize` : entier, nombre de bits pour les registres
   * `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
+
 _Cette fonction est définie pour toutes les classes enfants. Retourne une chaîne de caractère représentant le code en binaire. Pour cette classe parente, le mot est `00...0`._
 
 * `__str__(self)`
+
 _Fonction de conversion en chaîne de caractères. Renvoie la ligne assembleur._
 
-### `formatBinary(self, wordSize, items)`
-* `wordSize` : entier, nombre de bits que doit contenir le mot
-* `items` : liste de tuples de forme  `(valeur, taille)`, ou :
-  * `valeur` entier ou Litteral ou Variable ou string (label)
-  * `taille == 0` signifie que l'item peut occuper toute la place laissée disponible
-  * sinon l'item doit occuper le nombre de bits donné par `taille`
-Erreur si le code final dépasse le `wordSize` donné
-Sinon on complète avec des `0`
-Retourne le code correspondant à la ligne
+* `formatBinary(self, wordSize, items)`
+  * `wordSize` : entier, nombre de bits que doit contenir le mot
+  * `items` : liste de tuples de forme  `(valeur, taille)`, ou :
+    * `valeur` entier ou Litteral ou Variable ou string (label)
+    * `taille == 0` signifie que l'item peut occuper toute la place laissée disponible
+    * sinon l'item doit occuper le nombre de bits donné par `taille`
 
-### `isEmpty(self)`
-Retourne `True` si l'item à une commande assembleur ou un opcode vide. Cas typique d'une ligne ne servant que pour indiquer un label.
+_Erreur si le code final dépasse le `wordSize` donné_
 
-### `getLabel(self)`
-Retourne le label de l'objet courant
+_Sinon on complète avec des `0`_
+
+_Retourne le code correspondant à la ligne_
+
+* `isEmpty(self)`
+
+_Retourne `True` si l'item à une commande assembleur ou un opcode vide. Cas typique d'une ligne ne servant que pour indiquer un label._
+
+* `getLabel(self)`
+
+_Retourne le label de l'objet courant._
 
 ## Classe `AsmLitteralLine(AsmLine)`
-Conteneur pour un littéral quand il est placé à la suite d'une commande, dans le code.
-### `__init__(self, parent, lineNumber, litteral)`
-* `parent` : objet `AssembleurContainer` parent
-* `lineNumber` : entier, numéro de la ligne d'origine
-* `litteral` : Litteral object
+
+_Conteneur pour un littéral quand il est placé à la suite d'une commande, dans le code._
+
+* `__init__(self, parent, lineNumber, litteral)`
+  * `parent` : objet `AssembleurContainer` parent
+  * `lineNumber` : entier, numéro de la ligne d'origine
+  * `litteral` : Litteral object
