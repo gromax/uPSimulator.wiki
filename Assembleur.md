@@ -1,11 +1,21 @@
 # Classes pour les lignes assembleur
 
+* Chaque item correspond à une ligne de code assembleur.
+* Les items sont créés exclusivement par la classe gestionnaire `AssembleurContainer` qui génère le code assembleur.
+* Chaque item est muni des fonctions permettant de s'afficher en texte (ce qui constitue le texte du programme assembleur) et en binaire (sous forme de chaîne de texte composées de 0 et 1)
+* Des cas spécifiques demeurrent : par exemple dans une opération LOAD, un Litteral sera considéré comme un item placé dans la zone mémoire des variables. Le Litteral dans une opération standard sera considéré comme un nombre à coder explicitement dans la ligne assembleur
+
 ## Classe `AsmLine`
 Classe parente
 ### Attribut `_label`
 chaîne de caractère, initialisée à `""`
 ### `Attribut _lineNumber`
 numéro de la ligne d'origine dans le programme. Initialisée à `-1`
+
+### `stringifyOperand(self, operand)`
+* `operand`: entier (pour un registre) ou Litteral
+Fluidifie l'affichage (notamment ajoute le 'r' devant le numéro de registre
+
 ### `getBinary(self, wordSize, regSize)`
 * `regSize` : entier, nombre de bits pour les registres
 * `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
@@ -45,54 +55,24 @@ Conteneur pour une ligne contenant un saut
 * `asmCommand` : chaîne de caractère représentant la commande assembleur
 * `cible` : chaîne de caractères pour un label
 
-## Classe `AsmCmpLine(AsmLine)`
-Conteneur pour une ligne de type comparaison
+## Classe `AsmStdLine(AsmLine)`
+Conteneur pour toutes les opérations ordinaires n'impliquant pas une autre ligne (comme le chargement d'une adresse de variable ou l'adresse d'un label)
 ### `__init__(self, parent, lineNumber, label, opcode, asmCommand, operands)`
 * `parent` : objet `AssembleurContainer` parent
 * `label` : chaîne de caractère
 * `opcode` : chaine de caractère représentant l'opcode
 * `asmCommand` : chaine de caractère représentant la commande assembleur
-* `operands` : tuple de 2 opérandes
+* `operands` : tuple avec les opérandes, la dernière pouvant être un Litteral. Si None, transformé en tuple vide.
 
-## Classe `AsmUalLine(AsmLine)`
-Conteneur pour un calcul UAL
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, destination, operands)`
+## Classe `AsmMemLine(AsmLine)`
+Conteneur pour une ligne de type Store ou Load: sauvegarde d'un registre en mémoire ou chargement
+### `__init__(self, parent, lineNumber, label, opcode, asmCommand, register, memory)`
 * `parent` : objet `AssembleurContainer` parent
 * `label` : chaîne de caractère
 * `opcode` : chaine de caractère représentant l'opcode
 * `asmCommand` : chaine de caractère représentant la commande assembleur
-* `destination` : entier désignant un registre ou None si pas nécessaire
-* `operands` : tuple non vide avec les opérandes, la dernière pouvant être un Litteral
-
-## Classe `AsmMoveLine(AsmLine)`
-Conteneur pour une ligne de type move.
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, source, destination)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
-* `source` : entier désignant un registre ou Litteral
-* `destination` : entier désignant un registre
-
-## Classe `AsmStoreLine(AsmLine)`
-Conteneur pour une ligne de type Store : sauvegarde d'un registre en mémoire.
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, source, destination)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
-* `source` : entier désignant un registre
-* `destination` : Variable désignant une mémoire
-
-## Classe `AsmLoadLine(AsmLine)`
-Conteneur pour une ligne de type Load : chargement d'une mémoire dans un registre.
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, source, destination)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
-* `source` : objet Variable ou Litteral (alors stocké comme variable)
-* `destination` : entier désignant un registre
+* `register` : entier désignant le registre impliqué
+* `memory` : Variable ou Litteral désignant une mémoire
 
 ## Classe `AsmInputLine(AsmLine)`
 Conteneur pour une ligne de type Input
@@ -102,23 +82,6 @@ Conteneur pour une ligne de type Input
 * `opcode` : chaine de caractère représentant l'opcode
 * `asmCommand` : chaine de caractère représentant la commande assembleur
 * `destination` : objet Variable désignant une variable en mémoire
-
-## Classe `AsmPrintLine(AsmLine)`
-Conteneur pour une ligne de type Print
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, source)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
-* `source` : entier désignant un registre
-
-## Classe `AsmHaltLine(AsmLine)`
-Conteneur pour une ligne de type Halt
-### `__init__(self, parent, label, opcode, asmCommand)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
 
 ## Classe `AsmLitteralLine(AsmLine)`
 Conteneur pour un littéral quand il est placé à la suite d'une commande, dans le code.
