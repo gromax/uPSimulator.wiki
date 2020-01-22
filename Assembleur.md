@@ -1,91 +1,51 @@
-# Classes pour les lignes assembleur
+# Code Assembleur
 
-* Chaque item correspond à une ligne de code assembleur.
-* Les items sont créés exclusivement par la classe gestionnaire `AssembleurContainer` qui génère le code assembleur.
-* Chaque item est muni des fonctions permettant de s'afficher en texte (ce qui constitue le texte du programme assembleur) et en binaire (sous forme de chaîne de texte composées de 0 et 1)
-* Des cas spécifiques demeurrent : par exemple dans une opération LOAD, un Litteral sera considéré comme un item placé dans la zone mémoire des variables. Le Litteral dans une opération standard sera considéré comme un nombre à coder explicitement dans la ligne assembleur
+## Mise en œuvre
 
-## Classe `AsmLine`
-Classe parente
-### Attribut `_label`
-chaîne de caractère, initialisée à `""`
-### `Attribut _lineNumber`
-numéro de la ligne d'origine dans le programme. Initialisée à `-1`
+La production du code assembleur et du code binaire afférent est assuré par un objet de classe [`AssembleurContainer`](AssembleurContainer) à partir d'une liste représentant le code souhaité sous une forme linéaire. (voir [`CompilationManager`](CompilationManager)).
 
-### `stringifyOperand(self, operand)`
-* `operand`: entier (pour un registre) ou Litteral
-Fluidifie l'affichage (notamment ajoute le 'r' devant le numéro de registre
+## Instructions par défaut
 
-### `getBinary(self, wordSize, regSize)`
-* `regSize` : entier, nombre de bits pour les registres
-* `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
-Cette fonction est définie pour toutes les classes enfants. Retourne une chaîne de caractère représentant le code en binaire. Pour cette classe parente, le mot est `00...0`.
+Le jeu d'instruction Assembleur est défini dans le modèle de processeur retenu (voir [`ProcessorEngine`](ProcessorEngine)). On présente ici succinctement le jeu d'instruction par défaut et le code binaire associé.
 
-### `__str__(self)`
-Fonction de conversion en chaîne de caractères.
-Pour les classes enfants, renvoie la ligne assembleur.
+![Assembleur_Tree](media/assembleur_tree.svg)
 
-### `formatBinary(self, wordSize, items)`
-* `wordSize` : entier, nombre de bits que doit contenir le mot
-* `items` : liste de tuples de forme  `(valeur, taille)`, ou :
-  * `valeur` entier ou Litteral
-  * `taille == 0` signifie que l'item peut occuper toute la place laissée disponible
-  * sinon l'item doit occuper le nombre de bits donné par `taille`
-Erreur si le code final dépasse le `wordSize` donné
-Sinon on complète avec des `0`
-Retourne le code correspondant à la ligne
+La case mémoire (et donc la taille du mot binaire correspondant) par défaut est de 16 bits. Le choix des codes binaires associé (OPCODE) a été dicté par la nécessité, pour les instructions manipulant des littéraux, d'avoir un OPCODE le plus petit possible. Le cas le plus défavorable correspond aux opérateurs binaires. Pour les instructions par défaut, le plus grand littéral pouvant être manipuler dans une opération binaire de type `OPCODE REGOUT REGIN LITT` est donc `1023` (`mot - opcode - regOUT - regIN = 10 bits`)
 
-### `getLabel(self)`
-Retourne le label de l'objet courant
 
-## Classe `AsmLabelLine(AsmLine)`
-Conteneur pour une ligne contenant seulement un label
-### `__init__(self, parent, lineNumber, label)`
-* `parent` : objet `AssembleurContainer` parent
-* `lineNumber` : entier, numéro de la ligne d'origine
-* `label` : chaîne de caractère
 
-## Classe `AsmJumpLine(AsmLine)`
-Conteneur pour une ligne contenant un saut
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, cible)`
-* `parent` : objet `AssembleurContainer` parent
-* `lineNumber` : entier, numéro de la ligne d'origine
-* `label` : chaîne de caractère
-* `opcode`: chaîne de caractère représentant le code binaire
-* `asmCommand` : chaîne de caractère représentant la commande assembleur
-* `cible` : chaîne de caractères pour un label
-
-## Classe `AsmStdLine(AsmLine)`
-Conteneur pour toutes les opérations ordinaires n'impliquant pas une autre ligne (comme le chargement d'une adresse de variable ou l'adresse d'un label)
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, operands)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
-* `operands` : tuple avec les opérandes, la dernière pouvant être un Litteral. Si None, transformé en tuple vide.
-
-## Classe `AsmMemLine(AsmLine)`
-Conteneur pour une ligne de type Store ou Load: sauvegarde d'un registre en mémoire ou chargement
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, register, memory)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
-* `register` : entier désignant le registre impliqué
-* `memory` : Variable ou Litteral désignant une mémoire
-
-## Classe `AsmInputLine(AsmLine)`
-Conteneur pour une ligne de type Input
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, destination)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
-* `destination` : objet Variable désignant une variable en mémoire
-
-## Classe `AsmLitteralLine(AsmLine)`
-Conteneur pour un littéral quand il est placé à la suite d'une commande, dans le code.
-### `__init__(self, parent, lineNumber, litteral)`
-* `parent` : objet `AssembleurContainer` parent
-* `lineNumber` : entier, numéro de la ligne d'origine
-* `litteral` : Litteral object
+| ASM   | OPCODE  | description                                      |
+| ----- | ------- | ------------------------------------------------ |
+| HALT  | 00000   | fin de programme                                 |
+| JMP   | 00001   | saut                                             |
+| BNE   | 0001000 | saut conditionnel: !=                            |
+| BEQ   | 0001001 | saut conditionnel: ==                            |
+| BLT   | 0001010 | saut conditionnel: <                             |
+| BGT   | 0001011 | saut conditionnel: >                             |
+| CMP   | 00011   | saut conditionnel                                |
+| PRINT | 00100   | affichage écran                                  |
+| INPUT | 00101   | lecture clavier                                  |
+| LOAD  | 0011    | chargement d'une valeur dans un registre         |
+| MOVE  | 01000   | déplacement d'un registre vers autre registre    |
+| MOVE  | 01001   | déplacement d'un littéral vers registre          |
+| NEG   | 010100  | opération UAL: opposé arithmétique               |
+| NOT   | 010101  | opération UAL: négation logique                  |
+| NEG   | 010110  | opération UAL avec littéral: opposé logique      |
+| NOT   | 010111  | opération UAL avec littéral: négation logique    |
+| ADD   | 0110000 | opération UAL: addition                          |
+| SUB   | 0110001 | opération UAL: soustraction                      |
+| MULT  | 0110010 | opération UAL: multiplication                    |
+| DIV   | 0110011 | opération UAL: division                          |
+| MOD   | 0110100 | opération UAL: reste                             |
+| AND   | 0110101 | opération UAL: et logique                        |
+| OR    | 0110110 | opération UAL: ou logique                        |
+| XOR   | 0110111 | opération UAL: ou exclusif logique               |
+| STORE | 0111    | déplacement d'un registre vers mémoire           |
+| ADD   | 1000    | opération UAL avec littéral: addition            |
+| SUB   | 1001    | opération UAL avec littéral: soustraction        |
+| MULT  | 1010    | opération UAL avec littéral: multiplication      |
+| DIV   | 1011    | opération UAL avec littéral: division            |
+| MOD   | 1100    | opération UAL avec littéral: reste               |
+| AND   | 1101    | opération UAL avec littéral: et logique          |
+| OR    | 1110    | opération UAL avec littéral: ou logique          |
+| XOR   | 1111    | opération UAL avec littéral: ou exclusif logique |
