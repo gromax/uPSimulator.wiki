@@ -8,30 +8,29 @@
 Classe pour les cas les plus courants
 _Seule l'exception AsmLitteralLine demeurre, or cette option devrait disparaître._
 
-### Attribut `_label`
-chaîne de caractère, initialisée à `""`
-### `Attribut _lineNumber`
-numéro de la ligne d'origine dans le programme. Initialisée à `-1`
+### Attributs
+* `_label` : chaîne de caractère, initialisée à `""`
+* `_lineNumber` : numéro de la ligne d'origine dans le programme. Initialisée à `-1`
 
-### `__init__(self, parent, lineNumber, label, opcode, asmCommand, operands)`
-* `parent` : objet `AssembleurContainer` parent
-* `label` : chaîne de caractère
-* `opcode` : chaine de caractère représentant l'opcode
-* `asmCommand` : chaine de caractère représentant la commande assembleur
-* `operands` : None (alors transformé en tuple vide) ou tuple avec les opérandes, la dernière pouvant être un Litteral, une Variable ou un string (label)
+### Méthodes
+* `__init__(self, parent, lineNumber, label, opcode, asmCommand, operands)`
+  * `parent` : objet `AssembleurContainer` parent
+  * `label` : chaîne de caractère
+  * `opcode` : chaine de caractère représentant l'opcode
+  * `asmCommand` : chaine de caractère représentant la commande assembleur
+  * `operands` : None (alors transformé en tuple vide) ou tuple avec les opérandes, la dernière pouvant être un Litteral, une Variable ou un string (label)
 
-### `stringifyOperand(self, operand)`
-* `operand`: entier (pour un registre) ou Litteral ou Variable ou string
-Fluidifie l'affichage (notamment ajoute le 'r' devant le numéro de registre
+* `stringifyOperand(self, operand)`
+  * `operand`: entier (pour un registre) ou Litteral ou Variable ou string
+_Fluidifie l'affichage (notamment ajoute le 'r' devant le numéro de registre_
 
-### `getBinary(self, wordSize, regSize)`
-* `regSize` : entier, nombre de bits pour les registres
-* `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
-Cette fonction est définie pour toutes les classes enfants. Retourne une chaîne de caractère représentant le code en binaire. Pour cette classe parente, le mot est `00...0`.
+* `getBinary(self, wordSize, regSize)`
+  * `regSize` : entier, nombre de bits pour les registres
+  * `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
+_Cette fonction est définie pour toutes les classes enfants. Retourne une chaîne de caractère représentant le code en binaire. Pour cette classe parente, le mot est `00...0`._
 
-### `__str__(self)`
-Fonction de conversion en chaîne de caractères.
-Renvoie la ligne assembleur.
+* `__str__(self)`
+_Fonction de conversion en chaîne de caractères. Renvoie la ligne assembleur._
 
 ### `formatBinary(self, wordSize, items)`
 * `wordSize` : entier, nombre de bits que doit contenir le mot
