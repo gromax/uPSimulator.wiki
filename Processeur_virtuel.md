@@ -4,7 +4,6 @@ La constante `ENGINE_COLLECTION` contient les configurations prédéfinies.
 Une configuration prédéfinie est un dictionnaire contenant les clés / valeurs suivantes :
 * `"register_bits"` : entier, nombre de bits pour numéroter un registre.
 * `"free_ual_output"` : `False / True`, par défaut à `False`. Quand `True`, les opérations de l'unité arithmétique et logique écrivent leur résultat dans le registre choisi. Quand `False`, les opérations de l'unité arithmétique et logique sont écrite dans le registre 0 sans qu'il soit nécessaire de l'indiquer.
-* `"bigLitteralIsNextLine"`: `False / True`, par défaut à `False`. S'il existe des opérations permettant d'indiquer une valeur de littéral, et si le littéral est trop grand pour être coder dans l'espace laissé disponible par le codage de la commande... Dans le cas `True`, le littéral est placé à la ligne suivante si bien que l'opération sera exécutée en deux cycles. Dans le cas `False`, le littéral est placé en mémoire comme une donnée et est chargé via une commande de type LOAD.
 * `"data_bits"` : entier, nombre de bits d'un mot dans la mémoire programme / données.
 * `"commands"` Les commandes suivantes correspondent à des instructions pouvant être exécutées par le processeur. Pour chacune de ces clés, on fournit un dictionnaire contenant les clés `opcode` pour le code binaire identifiant cette instruction, `asm` pour le nom de la commande assembleur
   * `"halt"` : optionnel. Instruction arrêtant l'exécution du programme.
@@ -114,20 +113,13 @@ Retourne la chaîne de caractère correspondant à l'opcode binaire de cette com
   * `operator` : nom d'une opération arithmétique ou logique
   * `litteral` : objet Litteral
 
-Retourne `True` si l'opérateur existe en version littéral dans la configuration choisie et s'il est possible de l'utiliser avec ce littéral en particulier (si le littéral est grand, pourra-t-on le gérer ?)
+Retourne `True` si l'opérateur existe en version littéral dans la configuration choisie et s'il est possible de l'utiliser avec ce littéral en particulier.
 
-Dans l'hypothèse ou la commande avec littéral est disponible, on vérifie le nombre de bits disponibles pour coder le littéral directement dans la commande. Si le littéral est trop grand ou négatif, on vérifie s'il est possible, pour cette configuration, de place le littéral à la ligne suivante.
-
-* `bigLitteralIsNextLine(self)`
-
-Retourne `True`si pour la configuration choisie, les grands littéraux sont placés à la suite de la commande.
-Si l'attribut correspondant n'existe pas dans la configuration, renvoie `False` par défaut.
+Dans l'hypothèse ou la commande avec littéral est disponible, on vérifie le nombre de bits disponibles pour coder le littéral directement dans la commande.
 
 * `getLitteralMaxSizeIn(self, commandDesc)`
   * `commandDesc` : chaîne de caractère décrivant un type de commande
-  * Pour une commande pouvant accueillir un littéral, calcule le nombre de bits disponibles pour le littéral et détermine la taille de l'entier positif maximum pouvant y prendre place.
-  * Dans le cas où on choisit de déplacer un grand littéral à la ligne suivante, le code avec tous les bits à 1 est réservée pour indiquer que le littéral est placé à la ligne suivante. La valeur maximum est donc `2**nbits - 2`.
-  * Si on ne déplace pas les grands littéraux en ligne suivante, on peut exploiter le code maximum : `2**nbits - 1`.
+  * Pour une commande pouvant accueillir un littéral, calcule le nombre de bits disponibles pour le littéral et détermine la taille de l'entier positif maximum pouvant y prendre place. Pour `nbits`, en nombre uniquement positif, le valeur maximale sera `2**nbits - 1`.
 
 * `getComparaisonSymbolsAvailables(self)`
 
