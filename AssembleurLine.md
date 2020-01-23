@@ -28,6 +28,14 @@ Fluidifie l'affichage, notamment ajoute le 'r' devant le numéro de registre
 
 Destiné à l'affichage en code assembleur
 
+* `__getLastOperandSize(self, wordSize, regSize)`
+  * `regSize` : entier, nombre de bits pour les registres
+  * `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
+
+Calcul la taille restant pour le dernier opérande d'une instruction. Retourne 0 s'il n'y a pas d'opérande. Erreur si la taille est négative.
+
+* `__zeroPadding(self, binaryCode, wordSize)` : complète un code binaire par des 0 s'il reste de la place. Erreur si déborde.
+
 * `getBinary(self, wordSize, regSize)`
   * `regSize` : entier, nombre de bits pour les registres
   * `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
@@ -47,8 +55,7 @@ Permet d'afficher la ligne en code assembleur.
   * `wordSize` : entier, nombre de bits que doit contenir le mot
   * `items` : liste de tuples de forme  `(valeur, taille)`, ou :
     * `valeur` entier (pour registre) ou Litteral ou Variable ou string (pour label)
-    * `taille == 0` signifie que l'item peut occuper toute la place laissée disponible
-    * sinon l'item doit occuper le nombre de bits donné par `taille`
+    * L'item doit occuper le nombre de bits donné par `taille`
 
 Erreur si le code final dépasse le `wordSize` donné
 
@@ -60,11 +67,18 @@ Retourne le code correspondant à la ligne
 
 Retourne le label de l'objet courant
 
-* `getSizeInMemory(self)`
+* `getSizeInMemory(self, wordSize, regSize, bigLitteralNext)`
 
 Suivant les cas, une ligne assembleur n'occupera pas le même espace en mémoire :
   * 0 lignes si l'item assembleur est vide
   * 1 ligne dans le cas normal
   * 2 lignes dans le cas où on a dû placer un littéral à la ligne suivante
+
+Arguments de la fonction :
+  * `wordSize` : entier, taille d'un mot en mémoire
+  * `regSize` : taille d'un registre en mémoire
+  * `bigLitteralNext` : indique si un littéral grand devrait être placé en ligne suivante
+
+Toutes ces informations servent surtout à réagir pour le cas d'une instruction avec littéral.
 
 Cette fonction permet le calcul de l'occupation mémoire des différents items assembleur ce qui permet de déterminer l'adresse mémoire d'une variable ou d'un label, tous deux utiles pour produire le code binaire.
