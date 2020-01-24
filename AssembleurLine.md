@@ -11,20 +11,18 @@ Objet destiné à créer les lignes du code assembleur. Une ligne assembleur -> 
 * `__lineNumber` : numéro de la ligne dans le programme d'origine
 * `__asmCommand` : nom de la commande dans le code assembleur
 * `__opcode` : chaîne de caractère représentant le code binaire identifiant la commande
-* `__operands` : tuple, éventuellement vide. Les items sont des entiers représentant des registres. Le dernier peut contenir : 
-  * un entier : pour un registre
-  * un objet Litteral
-  * un objet Variable
-  * un string : représente le label d'une ligne
+* `__regOperands` : tuple, éventuellement vide. Les items sont des entiers représentant des registres.
+* `__specialOperand`: Variable, Litteral, str (pour label) ou None. Certaines instructions recquierent une opérande autre que registre, toujours placée en dernier et dont le codage occupe tout l'espace disponible.
+
 ## méthodes
-* `__init__(self, parent, lineNumber, label, opcode, asmCommand, operands)`
+* `__init__(self, parent, lineNumber, label, opcode, asmCommand, regOperands, specialOperand)`
 
 Si `operands` est `None`, est transformé en tuple vide.
 * `isEmpty(self)` : renvoie `True` si `opcode` ou `asmCommand` est vide
-* `__stringifyOperand(self, operand)`
-  * `operand`: entier (pour un registre) ou Litteral
+* `__stringifyRegOperand(self, operand)`
+  * `operand`: entier (pour un registre)
 
-Fluidifie l'affichage, notamment ajoute le 'r' devant le numéro de registre
+Pour la conversion en `str`. Ajoute le 'r' devant le numéro de registre
 
 Destiné à l'affichage en code assembleur
 
@@ -32,7 +30,7 @@ Destiné à l'affichage en code assembleur
   * `regSize` : entier, nombre de bits pour les registres
   * `wordSize` : entier, nombre de bits pour l'ensemble du mot de codage
 
-Calcul la taille restant pour le dernier opérande d'une instruction. Retourne 0 s'il n'y a pas d'opérande. Erreur si la taille est négative.
+Calcul la taille restant pour le dernier opérande d'une instruction. S'il s'avère que la taille laissée disponible ne convient pas, cela sera détecté au moment de la tentative de codage de l'opérande.
 
 * `__zeroPadding(self, binaryCode, wordSize)` : complète un code binaire par des 0 s'il reste de la place. Erreur si déborde.
 
