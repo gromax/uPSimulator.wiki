@@ -21,11 +21,16 @@
 * `pushMove(self, lineNumber, source, destination)`
   * `lineNumber`, entier, est le numéro d'origine de la commande dans le programme de départ.
   * Ajoute une instruction de type _MOVE_.
-  * Si la source est de type Litteral et que la version littéral de _MOVE_ n'est pas disponible ou pas utilisable, se convertit en une istruction _LOAD_.
-* `pushUal(self, lineNumber, operator, destination, operands)`
+  * `source` et `destination` : entiers (registres)
+* `pushMoveLitteral(self, lineNumber, source, destination)`
+  * `lineNumber`, entier, est le numéro d'origine de la commande dans le programme de départ.
+  * Ajoute une instruction de type _MOVE_.
+  * `source` : Litteral. Si la version littéral de _MOVE_ n'est pas disponible ou pas utilisable, se convertit en une istruction _LOAD_.
+* `pushUal(self, lineNumber, operator, destination, regOperands, littOperand=None)`
   * `lineNumber`, entier, est le numéro d'origine de la commande dans le programme de départ.
   * Ajoute une instruction de calcul avec l'unité arithmétique et logique.
-  * Les opérandes peuvent contenir des entiers (registres) ou un littéral en dernière position. Si la version littéral de la commande n'existe pas ou n'est pas utilisable, provoque une erreur.
+  * `regOperands` : tuple éventuellement vide contenant les opérandes registres
+  * `littOperand` : éventuelle opérande supplémentaire contenant un littéral
   * Vérifie si destination est nécessaire avec ce modèle le processeur utilisé et si la destination demandée est bien compatible.
 * `pushCmp(self, lineNumber, operand1, operand2)`
   * `lineNumber`, entier, est le numéro d'origine de la commande dans le programme de départ.
