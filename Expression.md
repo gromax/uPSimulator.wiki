@@ -33,7 +33,6 @@ Un certain nombre de méthodes permettent de tester des propriétés de l'expres
 
 ### Compilation de l'expression
 
-* `getRegisterCost()` permet d'obtenir le coût de calcul d'une expression (nombre de registres libres nécesssaire à l'évaluation de l'expression) qui correspond au coût de calcul de son nœud racine.
 * `compile(cem)` avec `cem` un objet de type [`CompileExpressionManager`](Compilation) permet de compiler l'expression et de compléter le code assembleur.
 
 ### Conversion
