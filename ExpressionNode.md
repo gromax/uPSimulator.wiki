@@ -1,10 +1,10 @@
-# Classe `Node`
+# Classe `ExpressionNode`
 
-Les éléments de la classe `Node` correspondent aux nœuds de l'arbre [`Expression`](Expression). On retrouve donc une grande partie des méthodes associées aux objets `Expression`.
+Les éléments de la classe `ExpressionNode` correspondent aux nœuds de l'arbre [`Expression`](Expression). On retrouve donc une grande partie des méthodes associées aux objets `Expression`.
 
 Un `Node` est construit à partir du [`Token`](Token) correspondant.
 
-Les classes héritées des `Node` sont:
+Les classes héritées des `ExpressionNode` sont:
 
 * [`UnaryNode`](#classe-unarynode)
 * [`BinaryNode`](#classe-binarynode)
