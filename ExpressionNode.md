@@ -2,7 +2,7 @@
 
 Les éléments de la classe `ExpressionNode` correspondent aux nœuds de l'arbre [`Expression`](Expression). On retrouve donc une grande partie des méthodes associées aux objets `Expression`.
 
-Un `Node` est construit à partir du [`Token`](Token) correspondant.
+Un `ExpressionNode` est construit à partir du [`Token`](Token) correspondant.
 
 Les classes héritées des `ExpressionNode` sont:
 
@@ -12,7 +12,7 @@ Les classes héritées des `ExpressionNode` sont:
 
 ## Méthodes
 
-Les méthodes de la classe `Node` permettent de définir le comportement par défaut de certaines actions. Ces méthodes font l'objet le cas échéant d'une redéfinition par les classes héritées.
+Les méthodes de la classe `ExpressionNode` permettent de définir le comportement par défaut de certaines actions. Ces méthodes font l'objet le cas échéant d'une redéfinition par les classes héritées.
 
 ### Propriétés du nœud
 
@@ -48,20 +48,20 @@ Une série de méthode ont été définie afin de pouvoir adapter l'expression d
 * `__knownOperators`: list de chaines de caractère définissant les opérateurs unaires connus. Valeur par défaut: = `('not', '~', '-')` 
 
 * `__operator`: Chaine de caractère parmi les valeurs admissibles `__knownOperators`. Correspond à l'opérateur associé au nœud
-* `__operand`: élément de type [`Node`](Node#classe-node)
+* `__operand`: élément de type [`ExpressionNode`](ExpressionNode#classe-ExpressionNode)
 
 ## Méthodes
 
 ### Constructeur
-`__init__(operator,operand)`: Prend comme argument d'entrée une chaine de caractère `operator` et un `Node` `operand`
+`__init__(operator,operand)`: Prend comme argument d'entrée une chaine de caractère `operator` et un `ExpressionNode` `operand`
 
 Teste si l'opérateur est admissible
 
-Teste qu'`operand` soit bien une instance de `Node`.
+Teste qu'`operand` soit bien une instance de `ExpressionNode`.
 
 ### Actions sur le noeud
 
-* Copie du nœud: `clone()`: Renvoie un nœud `Node` avec les mêmes propriétés (appel récursif) 
+* Copie du nœud: `clone()`: Renvoie un nœud `ExpressionNode` avec les mêmes propriétés (appel récursif) 
 * Négation logique d'une expression `logicNegateClone()`:
 
     Pour le cas `not` renvoie un clone de l'opérande (`not not e = clone(e)`) (appel récursif).
@@ -107,20 +107,20 @@ Teste qu'`operand` soit bien une instance de `Node`.
 
 * `__operator`: Correspond à l'opérateur associé au nœud
 
-* `__operands`: doublet d'éléments de type [`Node`](Node#classe-node)
+* `__operands`: doublet d'éléments de type [`ExpressionNode`](ExpressionNode#classe-ExpressionNode)
 
 ## Méthodes
 
 ### Constructeur
-`__init__(operator,operand1,operand2)`: Prend comme argument d'entrée une chaine de caractère `operator` et deux éléments de type `Node` `operand1` et `operand2`
+`__init__(operator,operand1,operand2)`: Prend comme argument d'entrée une chaine de caractère `operator` et deux éléments de type `ExpressionNode` `operand1` et `operand2`
 
 Teste si l'opérateur est admissible
 
-Teste qu'`operand1` et `operand2` soient bien des instances de `Node`.
+Teste qu'`operand1` et `operand2` soient bien des instances de `ExpressionNode`.
 
 ### Actions sur le noeud
 
-* Copie du nœud: `clone()`: Renvoie un nœud `Node` avec les mêmes propriétés (appel récursif) 
+* Copie du nœud: `clone()`: Renvoie un nœud `ExpressionNode` avec les mêmes propriétés (appel récursif) 
 * Négation logique d'une expression `logicNegateClone()`:
 
     * Pour les opérateurs de comparaison: renvoie un nœeud binaire `BinaryNode(newOperator, cloneOp1, cloneOp2)` avec:
@@ -206,7 +206,7 @@ Teste qu'`operand1` et `operand2` soient bien des instances de `Node`.
 
 ### Actions sur le noeud
 
-* Copie du nœud: `clone()`: Renvoie un nœud `Node` avec les mêmes propriétés
+* Copie du nœud: `clone()`: Renvoie un nœud `ExpressionNode` avec les mêmes propriétés
 
 ### Propriétés du nœud
 
