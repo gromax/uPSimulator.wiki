@@ -4,19 +4,19 @@ La classe `Expression` contient l'arbre décrivant une [expression logique ou ar
 
 ## Attributs
 
-`__rootNode`: élément de type [`Node`](Node) correspondant à la racine de l'expression
+`__rootNode`: élément de type [`ExpressionNode`](ExpressionNode) correspondant à la racine de l'expression
 
 ## Méthodes
 
 ### Constructeur
 
-`__init__(rootNode)` avec rootNode un élément de type [`Node`](Node) correspondant à la racine de l'expression
+`__init__(rootNode)` avec rootNode un élément de type [`ExpressionNode`](ExpressionNode) correspondant à la racine de l'expression
 
 ### Actions sur l'expression
 
 Une série de méthode ont été définie afin de pouvoir adapter l'expression de certaines conditions logiques aux propriétés du [processeur](Processeur_Virtuel). Par exemple, dans le cas où l'unité arithmétique et logique ne permet de tester que le caractère positif d'une valeur, une expression de type `e1<e2` sera transformée en `0 < e2-e1`.
 
-L'ensemble des méthodes ci-après s'appuie sur les méthodes équivalentes au niveau de la classe [`Node`](Node). Les méthodes présentées renvoient une copie de l'expression initiale.
+L'ensemble des méthodes ci-après s'appuie sur les méthodes équivalentes au niveau de la classe [`ExpressionNode`](ExpressionNode). Les méthodes présentées renvoient une copie de l'expression initiale.
 
 * Négation logique d'une expression: `logicNegateClone()`
 * Adaptation des conditions logiques: `adjustConditionClone(csl)` avec csl une liste de chaine de caractères correspondant aux symboles de comparaisons disponibles.
