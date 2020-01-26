@@ -28,7 +28,10 @@ Les méthodes de la classe `Node` permettent de définir le comportement par dé
     Permet de déterminer le coût de calcul d'un nœud en terme de nombre de registre.
 
 * `isComplexeCondition()` et `isSimpleCondition()`: permet de distinguer, pour des expressions logiques, les cas `and` et `or`. Renvoie `False`
+
 * `getComparaisonSymbol()` Renvoie une chaine de caractères avec le symbole associé au nœud pour les opérateurs de comparaison. Renvoie `None`
+
+* `getType()` renvoie le type de l'expression. `int` pour expression arithmétique et `bool` pour expression logique. Cette fonction par défaut renvoie `int`.
 
 ### Actions sur le nœud
 
@@ -208,7 +211,6 @@ Teste qu'`operand1` et `operand2` soient bien des instances de `Node`.
 ### Propriétés du nœud
 
 * `getValue()` renvoie la valeur associée au nœud (littéral ou variable)
-* `getType()` renvoie `int`
 * `isLitteral()` renvoie `True` si la valeur associée au nœud est de type littéral
 
 
