@@ -39,7 +39,7 @@ avec `e` une expression et `c` une commande
 
 ## Attributs
 
-* `_condition`: objet de type [`Expression`](Expression) correspondant au test logique `e`
+* `_condition`: objet de type [`ExpressionNode`](ExpressionNode) correspondant au test logique `e`
 
 * `_children`: éléments de type `StructureNode` correspondant à la commande `c`
 
@@ -49,7 +49,7 @@ avec `e` une expression et `c` une commande
 
 `__init__(lineNumber, condition, children)` avec
 *  `lineNumber`: un entier
-* `condition`: une [`Expression`](Expression) logique (type `bool`)
+* `condition`: une [`ExpressionNode`](ExpressionNode) logique (type `bool`)
 * `children`: une liste de [`StructureNode`](StructureNode)
 
 ### Conversion en structure linéaire
@@ -67,7 +67,7 @@ Ci-après, `csl` correspond à une liste de chaine de caractères correspondant 
     Renvoie une liste de nœud de type [`LabelNode`](#classe-labelnode) et [`JumpNode`](#classe-jumpnode)
 
 * `_recursiveDecomposeComplexeCondition(conditionSaut, cibleDirecte, cibleSautCond)` avec :
-    * `conditionSaut`: une [`Expression`](Expression) logique (type `bool`)
+    * `conditionSaut`: une [`ExpressionNode`](ExpressionNode) logique (type `bool`)
     * `cibleDirecte` et `cibleSautCond` des [`LabelNode`](#classe-labelnode) correspondant respectivement au cas `conditionSaut = False` et `conditionSaut = True`
 
     On distingue le cas des conditions élémentaires (comparaisons de deux expressions `==`, `<`,...) et le cas des conditions complexes (`not`, `and` ou `or`) pour lesquelles on décompose l'expression en conditions élémentaires.
@@ -99,7 +99,7 @@ else:
 
 * `_ifLineNumber`: entier correspondant au numéro de la ligne de la structure `if` à laquelle est liée le `else``
 * `_elseLineNumber`: entier correspondant au numéro de la ligne du `else`
-* `_condition`: objet de type [`Expression`](Expression) correspondant au test logique `e`
+* `_condition`: objet de type [`ExpressionNode`](ExpressionNode) correspondant au test logique `e`
 * `_ifChildren`: éléments de type `StructureNode` correspondant à la commande `c1`
 * `_elseChildren`: éléments de type `StructureNode` correspondant à la commande `c2`
 
@@ -109,7 +109,7 @@ else:
 
 `__init__(ifLineNumber, condition, ifChildren, elseLineNumber, elseChildren)` avec
 *  `ifLineNumber` et `elseLineNumber`: entiers
-* `condition`: une [`Expression`](Expression) logique (type `bool`)
+* `condition`: une [`ExpressionNode`](ExpressionNode) logique (type `bool`)
 * `ifChildren` et `elseChildren`: deux listes de [`StructureNode`](StructureNode)
 
 ### Conversion en structure linéaire
@@ -160,7 +160,7 @@ Ci-après, `csl` correspond à une liste de chaine de caractères correspondant 
 
 ## Attribut
 
-* `_condition`: [`Expression`](Expression) logique simple ou `None`.
+* `_condition`: [`ExpressionNode`](ExpressionNode) logique simple ou `None`.
 * `_lineNumber`: entier.
 * `_cible`: [`LabelNode`](#classe-labelnode)
 
@@ -173,7 +173,7 @@ Ci-après, `csl` correspond à une liste de chaine de caractères correspondant 
 ### Accesseurs
 
 * `getCible()`: renvoie le [`LabelNode`](#classe-labelnode) `_cible`
-* `getCondition()`: renvoie l'[`Expression`](Expression) `_condition`
+* `getCondition()`: renvoie l'[`ExpressionNode`](ExpressionNode) `_condition`
 
 ### Modification
 
@@ -196,7 +196,7 @@ avec `x` une variable et `e` une expression arithmétique.
 
 * `_lineNumber`: entier
 * `_cible`: [`Variable`](Variable)
-* `_expression`: [`Expression`](Expression) arithmétique de type `int`
+* `_expression`: [`ExpressionNode`](Expressionnode) arithmétique de type `int`
 
 ## Méthodes
 
@@ -207,7 +207,7 @@ avec `x` une variable et `e` une expression arithmétique.
 ### Accesseurs
 
 * `getCible()`: renvoie la [`Variable`](#classe-labelnode) `_cible`
-* `getExpression()`: renvoie l'[`Expression`](Expression) associée
+* `getExpression()`: renvoie l'[`ExpressionNode`](ExpressionNode) associée
 
 
 ### Conversion
@@ -244,7 +244,7 @@ avec `e` une expression arithmétique.
 ## Attributs
 
 * `_lineNumber`: entier
-* `_expression`: [`Expression`](Expression) arithmétique de type `int`
+* `_expression`: [`ExpressionNode`](ExpressionNode) arithmétique de type `int`
 
 ## Méthodes
 
@@ -254,7 +254,7 @@ avec `e` une expression arithmétique.
 
 ### Accesseurs
 
-`getExpression()`: renvoie l'[`Expression`](Expression) associée
+`getExpression()`: renvoie l'[`ExpressionNode`](ExpressionNode) associée
 
 
 ### Conversion
