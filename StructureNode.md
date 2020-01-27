@@ -21,7 +21,7 @@ Afin de décrire les différentes structures de contrôle permises par le [langa
 
 * `getLineNumber()`: renvoie le numéro de ligne
 
-* `getLinearStructureList(csl)`: avec `csl` une liste de chaine de caractères correspondant aux symboles de comparaison disponibles dans le [modèle de processeur retenu](Processeur_virtuel). Permet le cas échéant d'[adapter les expressions logiques](Expression#action-sur-l-expression).
+* `getLinearStructureList(csl)`: avec `csl` une liste de chaine de caractères correspondant aux symboles de comparaison disponibles dans le [modèle de processeur retenu](Processeur_virtuel). Permet le cas échéant d'[adapter les expressions logiques](ExpressionNode#actions-sur-le-noeud).
 
     Renvoie une liste correspondant à une version linéaire de la structure: boucles et conditions sont remplacés par des branchements.
 
