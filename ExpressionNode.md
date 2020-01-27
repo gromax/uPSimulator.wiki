@@ -40,6 +40,9 @@ Une série de méthode ont été définie afin de pouvoir adapter l'expression d
 * Négation logique d'une expression: `logicNegateClone()` Renvoie le nœud.
 * Adaptation des conditions logiques: `adjustConditionClone(csl)` avec csl une liste de chaine de caractères correspondant aux symboles de comparaisons disponibles. Renvoie le nœud.
 * `negToSubClone()` transforme une expression de la forme `-e` en `0-e`. Renvoie le nœud.
+* `compile(CEMObject)` permet d'amorcer la compilation d'un noeud à partir d'un objet [`CompileExpressionManager`](Compilation)
+* `clone()` sert à garantir l'existence de la fonction dans les classes enfant
+* `boolDecompose()` sert à garantir l'existence de la fonction dans les classes enfant. Renvoie `None` par défaut.
 
 # Classe `UnaryNode`
 
